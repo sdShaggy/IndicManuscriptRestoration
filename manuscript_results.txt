@@ -1,0 +1,12 @@
+train 158, test 41, 1500 iters
+Otsu            F-measure 27.76 | PSNR 3.83
+R2R released    F-measure 27.76 | PSNR 3.83
+R2R fine-tuned  F-measure 84.16 | PSNR 16.27
+Sauvola         F-measure 41.24 | PSNR 8.49
+
+HINT partial: F-measure nan | PSNR nan
+
+--- HINT fine-tuned ---
+HINT fine-tuned  F-measure 85.71 | PSNR 16.74
+(same split) Otsu 27.76/3.83 | R2R released 27.76/3.83 | Sauvola 41.24/8.49 | R2R fine-tuned 84.16/16.27
+HINT: first run 500 iters (1500-iter schedule, interrupted), then 500 more (new cosine 7.5e-05 to 1e-06), total 1000; BS 8 as 8x1, crops 256, skipped 0, non-finite test outputs 0

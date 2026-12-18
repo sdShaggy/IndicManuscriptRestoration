@@ -1,0 +1,8 @@
+HINT Rain100L Y: n=100 PSNR 40.06 SSIM 0.9861
+HINT Rain100L RGB: n=100 PSNR 38.75 SSIM 0.9844
+Paper: 40.04 / .986
+ckpt: /content/drive/MyDrive/R2RHINTenhance/Rain100L_HINT.pth
+HINT SOTS RGB: n=500 PSNR 5.41 SSIM 0.0072 (R2R method 0.0068)
+ckpt: /content/drive/MyDrive/R2RHINTenhance/SOTS_HINT
+HINT SOTS RGB: n=500 PSNR 5.41 SSIM 0.0072 (R2R method 0.0068)
+ckpt: /content/drive/MyDrive/R2RHINTenhance/SOTS_HINT

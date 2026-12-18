@@ -1,0 +1,30 @@
+HINT commit: acb541738b59a4ec6660f6e8f6becd4fabd59eda
+R2R commit: bf387d56095aaf4edc0b685f8ea58cce5c64c2fc
+R2R  Rain100L RGB: 37.45 / 0.9796 (paper 37.46 / .980), task label given
+R2R  SOTS     RGB: 31.43 / 0.9779 (paper 31.40 / .977), task label given
+HINT Rain100L Y  : 40.06 / 0.9861 (paper 40.04 / .986)
+HINT Rain100L RGB: 38.75 / 0.9844; SSIM by R2R method 0.9838
+HINT SOTS        : not reproduced, released checkpoint gave NaN outputs with released code
+HINT SOTS: released checkpoint loads, weights finite; NaN/unusable outputs at 128, 256 and full size with qv_cache reset per image. Cause unknown.
+HINT Rain100L Y, cache reset per image: {np.mean(v):.2f} dB (cache carried: 40.06)Smoke test (10 images each of rainy/hazy/clean; 256 crop and full; cache reset):
+                    finite_frac  psnr_vs_input    sec
+ckpt input mode                                      
+rain clean crop256        1.000         50.098  0.323
+           full           1.000         49.049  0.627
+     hazy  crop256        1.000         52.519  0.350
+           full           1.000         44.575  1.107
+     rainy crop256        1.000         24.776  0.319
+           full           1.000         24.591  0.611
+snow clean crop256        1.000         60.110  0.317
+           full           1.000         63.474  0.650
+     hazy  crop256        1.000         64.212  0.319
+           full           1.000         58.776  1.187
+     rainy crop256        1.000         49.319  0.320
+           full           1.000         47.373  0.658
+sots clean crop256        0.659            NaN  0.320
+           full           0.815            NaN  0.642
+     hazy  crop256        0.883          7.845  0.382
+           full           0.785            NaN  1.147
+     rainy crop256        0.813            NaN  0.307
+           full           0.762            NaN  0.625
+Snow100K: runs, desnowing NOT evaluated. SOTS: NaN pixels on all input types.

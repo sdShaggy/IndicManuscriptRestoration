@@ -1,0 +1,6 @@
+R2R commit: bf387d56095aaf4edc0b685f8ea58cce5c64c2fc
+GPU: Tesla T4 (Colab)
+Command: python test_3D.py --mode 1|2 --ckpt_name weights/ckpt/train_ckpt_3D_f/ --prompt_dir weights/prompt/save_prompts_3D/
+Task label passed at test time (interact_label=1 derain, 2 dehaze)
+Rain100L: PSNR 37.45 SSIM 0.9796 (paper 37.46 / .980)
+SOTS:     PSNR 31.43 SSIM 0.9779 (paper 31.40 / .977)
