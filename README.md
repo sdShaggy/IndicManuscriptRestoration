@@ -1,8 +1,13 @@
 
 # Indic Manuscript Restoration
+
 ### Deep Learning-Based Restoration and Text Extraction from Tamil Palm-Leaf Manuscripts Using R2R and HINT
 
-**[Access Full Project Resources (Google Drive)](https://drive.google.com/drive/folders/1mXPTaPb9JVW6Kotenq2UHx5YihzEhAJ1)**
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Framework](https://img.shields.io/badge/Framework-PyTorch-orange.svg)](https://pytorch.org/)
+[![Platform](https://img.shields.io/badge/Platform-Google%20Colab-blue.svg)](https://colab.research.google.com/)
+
+**[Access Full Project Resources: Code, Dataset, Artifacts & Model Checkpoints](https://drive.google.com/drive/folders/1mXPTaPb9JVW6Kotenq2UHx5YihzEhAJ1)**
 
 A comparative study of modern deep learning-based image restoration architectures for enhancing degraded Tamil palm-leaf manuscripts and extracting historical text.
 
@@ -12,6 +17,27 @@ This project investigates two recent image restoration networks:
 - **Hierarchical multI-head atteNtion driven Transformer (HINT)** — ICCV 2025
 
 The work covers benchmark reproduction using publicly released pretrained weights, fine-tuning on Tamil palm-leaf manuscript images, and quantitative evaluation against traditional image thresholding techniques.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Models Investigated](#models-investigated)
+- [Experimental Workflow](#experimental-workflow)
+- [Results](#results)
+- [Visual Comparisons](#visual-comparisons)
+- [Repository Structure](#repository-structure)
+- [Notebooks](#notebooks)
+- [Dataset](#dataset)
+- [Experimental Environment](#experimental-environment)
+- [Reproducing the Experiments](#reproducing-the-experiments)
+- [Full Code, Artifacts and Model Checkpoints](#full-code-artifacts-and-model-checkpoints)
+- [Limitations](#limitations)
+- [Future Work](#future-work)
+- [References](#references)
+- [Author](#author)
+- [License](#license)
 
 ---
 
@@ -46,7 +72,7 @@ R2R uses a NAFNet-based restoration backbone with a retrieval-based degradation 
 
 In this project, the released model was evaluated on image deraining and dehazing benchmarks before being fine-tuned for Tamil manuscript text extraction.
 
-Repository: https://github.com/cscxwang/R2R
+**Original implementation:** https://github.com/cscxwang/R2R
 
 ### 2. HINT
 
@@ -60,7 +86,7 @@ The model uses channel rearrangement, unequal attention heads, and shared query-
 
 In this project, separate pretrained HINT checkpoints were evaluated for image deraining, dehazing, and snow-related restoration before conducting manuscript fine-tuning.
 
-Repository: https://github.com/joshyZhou/HINT
+**Original implementation:** https://github.com/joshyZhou/HINT
 
 ---
 
@@ -77,7 +103,7 @@ Both models were evaluated using their publicly released pretrained checkpoints.
 | Rain100L | Image Deraining | 100 |
 | SOTS Outdoor | Image Dehazing | 500 |
 
-Evaluation metrics:
+**Evaluation metrics:**
 - Peak Signal-to-Noise Ratio (PSNR)
 - Structural Similarity Index Measure (SSIM)
 
@@ -85,7 +111,7 @@ The reproduced results were compared against the corresponding research publicat
 
 ### Stage 2: Tamil Manuscript Fine-Tuning
 
-Both architectures were adapted to the Tamil Palm Leaf Manuscript Dataset.
+Both architectures were adapted to the **Tamil Palm Leaf Manuscript Dataset (THPLMD)**.
 
 The manuscript experiments used:
 
@@ -118,7 +144,7 @@ The following table summarizes the reproduced benchmark results.
 
 The reproduced R2R and HINT Rain100L results closely match the corresponding reported paper results.
 
-**Note:** RGB and Y-channel evaluation protocols differ between the original implementations. The HINT Rain100L result above uses Y-channel evaluation, following the HINT evaluation protocol.
+**Evaluation note:** RGB and Y-channel evaluation protocols differ between the original implementations. The HINT Rain100L result above uses Y-channel evaluation, following the HINT evaluation protocol.
 
 The released HINT SOTS checkpoint produced NaN outputs during testing. The cause could not be established.
 
@@ -142,15 +168,19 @@ HINT achieved an F-measure of 85.71, while fine-tuned R2R achieved 84.16.
 
 The difference is 1.55 F-measure points. However, the models used different training schedules and were evaluated on a single held-out split, so this result does not establish that HINT is inherently superior to R2R.
 
-### 3. Visual Comparisons
+---
 
-The repository includes qualitative comparisons illustrating:
+## Visual Comparisons
+
+The project includes qualitative comparisons illustrating:
 
 - Rain100L benchmark restoration.
 - R2R manuscript restoration.
 - HINT manuscript restoration.
 - Input manuscript images versus ground-truth binary text.
 - Classical thresholding versus fine-tuned deep learning models.
+
+The comparison visualizations are available in the `results/` directory.
 
 ---
 
@@ -160,20 +190,23 @@ The repository includes qualitative comparisons illustrating:
 IndicManuscriptRestoration/
 │
 ├── notebooks/
-│   ├── 01_R2R_Benchmark_Reproduction.ipynb
-│   ├── 02_HINT_Benchmark_Reproduction.ipynb
-│   └── 03_Tamil_Manuscript_FineTuning.ipynb
+│   ├── HINT.ipynb
+│   ├── R2R_REP_G.ipynb
+│   └── exp_tamil.ipynb
 │
 ├── results/
 │   ├── benchmark/
-│   └── manuscript/
-│
-├── examples/
-│   ├── input/
-│   └── restored/
-│
-├── docs/
-│   └── research_presentation.pdf
+│   │   ├── hint_comparison.png
+│   │   ├── hint_rain100l_examples.png
+│   │   ├── hint_results.txt
+│   │   ├── r2r_results.txt
+│   │   └── hint_smoke_test.csv
+│   │
+│   ├── manuscript/
+│   │   ├── manuscript_comparison.png
+│   │   └── manuscript_results.txt
+│   │
+│   └── experiment_summary_HINT.txt
 │
 ├── .gitignore
 ├── LICENSE
@@ -188,9 +221,9 @@ The implementation and experiments are documented in the following Jupyter noteb
 
 | Notebook | Description |
 |---|---|
-| `01_R2R_Benchmark_Reproduction.ipynb` | R2R benchmark preparation, inference, and evaluation |
-| `02_HINT_Benchmark_Reproduction.ipynb` | HINT benchmark reproduction, checkpoint evaluation, and smoke testing |
-| `03_Tamil_Manuscript_FineTuning.ipynb` | R2R and HINT fine-tuning, manuscript evaluation, and visual comparisons |
+| `R2R_REP_G.ipynb` | R2R benchmark preparation, inference, and evaluation |
+| `HINT.ipynb` | HINT benchmark reproduction, checkpoint evaluation, and smoke testing |
+| `exp_tamil.ipynb` | Tamil palm-leaf manuscript fine-tuning, restoration, and evaluation |
 
 The notebooks are designed for Google Colab and use the original model implementations.
 
@@ -198,17 +231,22 @@ The notebooks are designed for Google Colab and use the original model implement
 
 ## Dataset
 
-The manuscript experiments use the Tamil Palm Leaf Manuscript Dataset (THPLMD).
+### Tamil Palm Leaf Manuscript Dataset (THPLMD)
 
-**Dataset:** Tamil Palm Leaf Manuscript Dataset
+The manuscript experiments use the **Tamil Palm Leaf Manuscript Dataset (THPLMD)**.
 
-**Source:** Mendeley Data
+| Detail | Information |
+|---|---|
+| Dataset Name | Tamil Palm Leaf Manuscript Dataset |
+| Abbreviation | THPLMD |
+| Source | Mendeley Data |
+| DOI | [10.17632/xz9rx5wfc5.1](https://doi.org/10.17632/xz9rx5wfc5.1) |
+| Training Samples | 158 paired samples |
+| Testing Samples | 41 held-out samples |
 
-**DOI:** https://doi.org/10.17632/xz9rx5wfc5.1
+The dataset provides manuscript imagery and corresponding text annotations used for model fine-tuning and evaluation.
 
-The dataset contains manuscript imagery and corresponding text annotations used for restoration and evaluation.
-
-The dataset is not redistributed in this repository. Users should obtain it from the original source and follow its applicable usage terms.
+The dataset is not redistributed in this GitHub repository. Users should obtain it from the original source and follow its applicable usage terms.
 
 ---
 
@@ -249,7 +287,7 @@ Upload the notebooks to Google Colab or open them in a compatible Jupyter enviro
 
 ### 3. Obtain the datasets
 
-Download the required benchmark and manuscript datasets from their original sources.
+Download the required benchmark datasets and the Tamil Palm Leaf Manuscript Dataset (THPLMD) from their original sources.
 
 Configure the dataset paths in the notebooks.
 
@@ -257,19 +295,36 @@ Configure the dataset paths in the notebooks.
 
 Download the official R2R and HINT checkpoints from their respective upstream repositories.
 
-The manuscript fine-tuned checkpoints are not included in this repository.
+The manuscript fine-tuned checkpoints are not included in this GitHub repository.
 
 ### 5. Execute the experiments
 
-Run the notebooks in sequence:
+Run the notebooks in the following sequence:
 
-1. R2R benchmark reproduction.
-2. HINT benchmark reproduction.
-3. Tamil manuscript fine-tuning and evaluation.
+1. `R2R_REP_G.ipynb` — R2R benchmark reproduction.
+2. `HINT.ipynb` — HINT benchmark reproduction.
+3. `exp_tamil.ipynb` — Tamil manuscript fine-tuning and evaluation.
 
 GPU acceleration is recommended for model inference and fine-tuning.
 
 **Note:** Exact execution may require adapting dependency versions and dataset directory structures to the upstream implementations.
+
+---
+
+## Full Code, Artifacts and Model Checkpoints
+
+The complete research resources are available on Google Drive, including:
+
+- Full experimental source code.
+- Tamil Palm Leaf Manuscript Dataset (THPLMD).
+- Pretrained R2R and HINT checkpoints.
+- Fine-tuned Tamil manuscript model weights.
+- Experimental outputs and visual comparisons.
+- Additional evaluation results, logs, and supplementary artifacts.
+
+### [Access Complete Project Resources on Google Drive](https://drive.google.com/drive/folders/1mXPTaPb9JVW6Kotenq2UHx5YihzEhAJ1)
+
+This GitHub repository contains the documented research notebooks, selected experimental results, visualizations, and research documentation. Large datasets, model checkpoints, and supplementary artifacts are hosted separately on Google Drive.
 
 ---
 
@@ -307,14 +362,18 @@ Potential extensions include:
 
 1. Wang et al., "Retrieve-to-Restore: Efficient All-in-One Image Restoration with a Retrieval-Based Degradation Bank," CVPR 2026.
 
-2. Zhou et al., "Devil is in the Uniformity: Exploring Diverse Learners within Transformer for Image Restoration," ICCV 2025. arXiv:2503.20174.
+2. Zhou et al., "Devil is in the Uniformity: Exploring Diverse Learners within Transformer for Image Restoration," ICCV 2025. [arXiv:2503.20174](https://arxiv.org/abs/2503.20174).
 
 3. Isola et al., "Image-to-Image Translation with Conditional Adversarial Networks," CVPR 2017.
 
 ### Original Implementations
 
-- R2R: https://github.com/cscxwang/R2R
-- HINT: https://github.com/joshyZhou/HINT
+- [R2R](https://github.com/cscxwang/R2R)
+- [HINT](https://github.com/joshyZhou/HINT)
+
+### Dataset
+
+- [Tamil Palm Leaf Manuscript Dataset (THPLMD)](https://doi.org/10.17632/xz9rx5wfc5.1)
 
 ---
 
@@ -325,8 +384,8 @@ Potential extensions include:
 B.Tech Computer Science and Engineering  
 Birla Institute of Technology, Mesra
 
-- GitHub: https://github.com/sdShaggy
-- LinkedIn: https://www.linkedin.com/in/sarvagya-dwivedi-4b193429/
+- GitHub: [sdShaggy](https://github.com/sdShaggy)
+- LinkedIn: [Sarvagya Dwivedi](https://www.linkedin.com/in/sarvagya-dwivedi-4b193429/)
 
 ---
 
@@ -335,3 +394,4 @@ Birla Institute of Technology, Mesra
 This repository is licensed under the MIT License.
 
 See [LICENSE](LICENSE) for details.
+
